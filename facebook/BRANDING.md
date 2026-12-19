@@ -6,14 +6,16 @@ gateway to hidden realities, untold histories, …"
 Taken from screenshots of the page (profile picture, cover photo), Dec 2026. Use this for every post
 graphic so posts read as one brand.
 
-## Logo (final, Dec 2026): the "T key"
+## Logo (final, Dec 2026): open padlock with a "T" keyhole
 
-- A key whose bow is a **"T"** (Truth) with a glowing ring at the neck — the key that *unlocks*.
-  Amber metal (white → `#ffc46b` → `#ff8a1f`) on the near-black navy disc, thin blue→orange ring.
-- Our own design: `brand/profile_picture.html` → `brand/exports/profile_picture_1080.png`
-  (1080×1080, safe for Facebook's circle crop; checked at 120 and 48 px).
-- Chosen over the open padlock and three other concepts (`brand/logo_concepts.py`). Use it as the
-  logo on every post graphic.
+- The **open padlock** (white/silver body, shackle open) whose keyhole is a classic round keyhole in
+  amber `#ff8a1f`, with the light inside it forming a **"T"** (Truth): slanted crossbar, stem flaring
+  downwards. First you see a keyhole, then the T.
+- Near-black navy disc, thin blue→orange ring.
+- Our own design: `brand/padlock.py` (version `padlock_TE_mix`) → `brand/profile_picture.html` →
+  `brand/exports/profile_picture_1080.png` (1080×1080, safe for the circle crop; checked at 120 and 48 px).
+- Chosen after comparing the T-key, globe, eye, book and five padlock keyholes. Use it as the logo on
+  every post graphic.
 
 ## Cover photo
 
