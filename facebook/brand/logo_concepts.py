@@ -16,14 +16,15 @@ radial-gradient(circle at 50% 50%,{bg1} 0%,{bg2} 60%,{bg0} 100%)}}svg{{position:
 </style></head><body><div class="bg"></div>
 <svg viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg"><defs>
 <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-<stop offset="0" stop-color="#fff1c1"/><stop offset=".45" stop-color="#f2c14e"/><stop offset="1" stop-color="#b8862b"/></linearGradient>
+<stop offset="0" stop-color="{m0}"/><stop offset=".45" stop-color="{m1}"/><stop offset="1" stop-color="{m2}"/></linearGradient>
+<linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{r0}"/><stop offset="1" stop-color="{r1}"/></linearGradient>
 <radialGradient id="light" cx="50%" cy="50%" r="50%">
-<stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#ffe7a3"/><stop offset="1" stop-color="#f2c14e" stop-opacity="0"/></radialGradient>
+<stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="{l1}"/><stop offset="1" stop-color="{l2}" stop-opacity="0"/></radialGradient>
 <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12" result="b"/>
 <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
 <clipPath id="kh"><circle cx="540" cy="470" r="150"/><polygon points="455,560 625,560 680,820 400,820"/></clipPath>
 </defs>
-<circle cx="540" cy="540" r="455" fill="none" stroke="url(#gold)" stroke-width="12" filter="url(#glow)"/>
+<circle cx="540" cy="540" r="455" fill="none" stroke="url(#ring)" stroke-width="12" filter="url(#glow)"/>
 {art}
 </svg></body></html>"""
 
@@ -98,10 +99,14 @@ book = """
 """
 
 concepts = {
-    "1_eye_keyhole_black_gold": dict(art=eye, bg0="#050505", bg1="#2a2416", bg2="#0d0b08", glow="rgba(242,193,78,.30)"),
-    "2_T_key_crimson_gold": dict(art=key, bg0="#1a0306", bg1="#7a0f1c", bg2="#3a060d", glow="rgba(242,193,78,.25)"),
-    "3_globe_keyhole_teal_gold": dict(art=globe, bg0="#03110f", bg1="#0f4a44", bg2="#072521", glow="rgba(127,227,208,.25)"),
-    "4_book_keyhole_maroon_gold": dict(art=book, bg0="#14040a", bg1="#5c1023", bg2="#2a0610", glow="rgba(242,193,78,.25)"),
+    "1_eye_keyhole_black_gold": dict(art=eye, bg0="#050505", bg1="#2a2416", bg2="#0d0b08", glow="rgba(242,193,78,.30)", m0="#fff1c1", m1="#f2c14e", m2="#b8862b", r0="#fff1c1", r1="#b8862b", l1="#ffe7a3", l2="#f2c14e"),
+    "2_T_key_crimson_gold": dict(art=key, bg0="#1a0306", bg1="#7a0f1c", bg2="#3a060d", glow="rgba(242,193,78,.25)", m0="#fff1c1", m1="#f2c14e", m2="#b8862b", r0="#fff1c1", r1="#b8862b", l1="#ffe7a3", l2="#f2c14e"),
+    "3_globe_keyhole_teal_gold": dict(art=globe, bg0="#03110f", bg1="#0f4a44", bg2="#072521", glow="rgba(127,227,208,.25)", m0="#fff1c1", m1="#f2c14e", m2="#b8862b", r0="#fff1c1", r1="#b8862b", l1="#ffe7a3", l2="#f2c14e"),
+    "4_book_keyhole_maroon_gold": dict(art=book, bg0="#14040a", bg1="#5c1023", bg2="#2a0610", glow="rgba(242,193,78,.25)", m0="#fff1c1", m1="#f2c14e", m2="#b8862b", r0="#fff1c1", r1="#b8862b", l1="#ffe7a3", l2="#f2c14e"),
+    # the first post's palette: navy/black, blue->orange glow, amber
+    "5_T_key_navy_amber": dict(art=key, bg0="#05070d", bg1="#10233f", bg2="#080c18", glow="rgba(58,160,255,.32)", m0="#ffffff", m1="#ffc46b", m2="#ff8a1f", r0="#3aa0ff", r1="#ff8a1f", l1="#ffd08a", l2="#ff8a1f"),
+    "6_globe_keyhole_navy_amber": dict(art=globe.replace('#7fe3d0', '#3aa0ff').replace('#0a1f22', '#05070d'),
+                                     bg0="#05070d", bg1="#10233f", bg2="#080c18", glow="rgba(58,160,255,.32)", m0="#ffffff", m1="#ffc46b", m2="#ff8a1f", r0="#3aa0ff", r1="#ff8a1f", l1="#ffd08a", l2="#ff8a1f"),
 }
 for name, c in concepts.items():
     with open(os.path.join(OUT, name + ".html"), "w") as f:
