@@ -21,7 +21,10 @@ graphic so posts read as one brand.
 
 - **Final: v2** — `brand/cover_photo_v2.html` → `brand/exports/cover_photo_v2_1640x624.jpg`
   (Facebook's recommended size). The "O" in UNLOCKED is the logo's T-keyhole; soft light rays fall
-  from the title; history years sit on the route nodes (years to be finalised). v1
+  from the title; history years sit on the route nodes:
+  top line **1453 → 1857 → 1947 → 1971** (1947 and 1971 just right of the profile picture on phones),
+  bottom line roots to future **2500 BC → 2030** (2030 with a dashed ring). All six are checked to stay
+  visible on phones. v1
   (`brand/cover_photo.html`) is kept for reference.
 - Title "THE TRUTH / UNLOCKED" and the Urdu tagline **چھپی تاریخ، اَن کہا سچ** sit in the top
   centre, because on phones the sides are cut off and the profile picture covers the lower middle.

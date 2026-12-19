@@ -18,7 +18,7 @@ svg { position: absolute; inset: 0; }
 .title .u { display: inline-block; font-size: 78px; letter-spacing: 4px; line-height: 1; padding: 12px 26px 8px;
   border: 6px solid #fff; box-shadow: 0 0 30px rgba(58,160,255,.55), inset 0 0 24px rgba(58,160,255,.25); }
 .u .kh { display: inline-block; width: 50px; height: 64px; vertical-align: -3px; margin: 0 4px; filter: drop-shadow(0 0 10px rgba(255,138,31,.8)); }
-.yr { font-family: BrandB; font-size: 15px; fill: #ffc98a; fill-opacity: .75; letter-spacing: 1px; }
+.yr { font-family: BrandB; font-size: 17px; fill: #ffd2a1; fill-opacity: .9; letter-spacing: 1px; }
 .tag { position: absolute; top: 186px; left: 0; right: 0; text-align: center; direction: rtl;
   font-family: Nastaliq; font-weight: 700; font-size: 32px; color: #ffa726; line-height: 1.6;
   text-shadow: 0 0 14px rgba(255,138,31,.45); }
@@ -76,18 +76,24 @@ svg { position: absolute; inset: 0; }
     <path d="M 1000 260 C 1200 230, 1400 300, 1640 260" stroke-opacity=".5"/>
   </g>
   <g filter="url(#g)">
-    <circle cx="300" cy="389" r="6" fill="#bfe1ff"/>
-    <circle cx="760" cy="360" r="6" fill="#ffffff"/>
-    <circle cx="1180" cy="318" r="6" fill="#ffd2a1"/>
-    <circle cx="980" cy="470" r="5" fill="#ffd2a1"/>
-    <circle cx="520" cy="505" r="5" fill="#bfe1ff"/>
-    <circle cx="1450" cy="370" r="5" fill="#ffd2a1"/>
+    
+    <circle cx="330" cy="389" r="6" fill="#bfe1ff"/>
+    <circle cx="525" cy="384" r="6" fill="#dbeeff"/>
+    <circle cx="1105" cy="322" r="6" fill="#ffd2a1"/>
+    <circle cx="1310" cy="347" r="6" fill="#ffd2a1"/>
+    <circle cx="470" cy="510" r="6" fill="#bfe1ff"/>
+    <circle cx="1250" cy="429" r="6" fill="#ffd2a1"/><circle cx="1250" cy="429" r="13" fill="none" stroke="#ffd2a1" stroke-width="2" stroke-dasharray="4 4"/>
   </g>
 
-  <!-- years at the nodes: the page is about history -->
+  <!-- years: top line 1453 -> 1857 -> 1947 -> 1971; bottom line roots (2500 BC) -> future (2030) -->
   <g class="yr">
-    <text x="270" y="370">1453</text><text x="490" y="530">1857</text><text x="730" y="342">1947</text>
-    <text x="1150" y="300">1979</text><text x="1420" y="352">2026</text>
+    
+    <text x="330" y="371" text-anchor="middle">1453</text>
+    <text x="525" y="366" text-anchor="middle">1857</text>
+    <text x="1105" y="304" text-anchor="middle">1947</text>
+    <text x="1310" y="329" text-anchor="middle">1971</text>
+    <text x="470" y="492" text-anchor="middle">2500 BC</text>
+    <text x="1250" y="411" text-anchor="middle">2030</text>
   </g>
 
   <!-- tiny stars / data points -->
