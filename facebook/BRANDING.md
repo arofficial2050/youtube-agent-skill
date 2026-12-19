@@ -33,6 +33,11 @@ graphic so posts read as one brand.
 - YouTube label bottom-right ("FULL VIDEOS ON YOUTUBE · Aqib Ramzan Official"), right of where the
   profile picture sits on phones.
 - Render: `node tools/render_html.js facebook/brand/cover_photo.html out.jpg 1640 624`.
+- **Phone safe area (measured from the live page, Dec 2026)** in 1640×624 cover pixels: only
+  **x 350–1287, y 0–560** is visible; Facebook's icons sit at **y 50–103** (x 387–440 left,
+  x 985–1228 right); the profile picture covers a circle centred **(819, 493), r ≈ 222**. Title,
+  tagline, years and the YouTube label are placed inside this area.
+- High quality export: `node tools/render_html.js facebook/brand/cover_photo_v2.html out.png 1640 624 2` (3280×1248 PNG).
 
 ## Wordmark
 
