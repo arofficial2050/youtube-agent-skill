@@ -1,0 +1,112 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: Brand; src: url("file:///usr/share/fonts/opentype/inter/Inter-Black.otf"); font-weight: 900; }
+@font-face { font-family: BrandB; src: url("file:///usr/share/fonts/opentype/inter/Inter-Bold.otf"); font-weight: 700; }
+@font-face { font-family: Nastaliq; src: url("file:///usr/share/fonts/truetype/noto/NotoNastaliqUrdu-Bold.ttf"); font-weight: 700; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1640px; height: 624px; overflow: hidden; background: #05070d; }
+.bg { position: absolute; inset: 0;
+  background:
+    radial-gradient(60% 90% at 50% 18%, rgba(58,160,255,.30) 0%, rgba(58,160,255,0) 60%),
+    radial-gradient(40% 70% at 82% 110%, rgba(255,138,31,.28) 0%, rgba(255,138,31,0) 70%),
+    radial-gradient(40% 70% at 12% 100%, rgba(58,160,255,.18) 0%, rgba(58,160,255,0) 70%),
+    linear-gradient(180deg, #070b16 0%, #0a1426 55%, #05070d 100%); }
+svg { position: absolute; inset: 0; }
+.title { position: absolute; top: 30px; left: 0; right: 0; text-align: center; color: #fff; font-family: Brand; font-weight: 900; }
+.title .t { display: block; font-size: 30px; letter-spacing: 13px; margin-bottom: 8px; text-shadow: 0 0 18px rgba(58,160,255,.7); }
+.title .u { display: inline-block; font-size: 78px; letter-spacing: 4px; line-height: 1; padding: 12px 26px 8px;
+  border: 6px solid #fff; box-shadow: 0 0 30px rgba(58,160,255,.55), inset 0 0 24px rgba(58,160,255,.25); }
+.u .kh { display: inline-block; width: 50px; height: 64px; vertical-align: -3px; margin: 0 4px; filter: drop-shadow(0 0 10px rgba(255,138,31,.8)); }
+.yr { font-family: BrandB; font-size: 15px; fill: #ffc98a; fill-opacity: .75; letter-spacing: 1px; }
+.tag { position: absolute; top: 186px; left: 0; right: 0; text-align: center; direction: rtl;
+  font-family: Nastaliq; font-weight: 700; font-size: 32px; color: #ffa726; line-height: 1.6;
+  text-shadow: 0 0 14px rgba(255,138,31,.45); }
+.yt { position: absolute; right: 273px; bottom: 40px; display: flex; align-items: center; gap: 10px;
+  background: rgba(5,7,13,.78); border: 2px solid rgba(255,255,255,.85); border-radius: 40px; padding: 8px 16px 8px 10px; }
+.yt .icon { width: 40px; height: 28px; background: #ff0000; border-radius: 8px; position: relative; }
+.yt .icon::after { content: ""; position: absolute; left: 16px; top: 8px; border-left: 11px solid #fff; border-top: 6px solid transparent; border-bottom: 6px solid transparent; }
+.yt .txt { font-family: BrandB; color: #fff; font-size: 18px; line-height: 1.15; }
+.yt .txt small { display: block; font-size: 11px; color: rgba(255,255,255,.75); letter-spacing: 1px; }
+</style></head>
+<body>
+<div class="bg"></div>
+<svg viewBox="0 0 1640 624" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="route" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3aa0ff" stop-opacity="0"/>
+      <stop offset=".25" stop-color="#3aa0ff"/>
+      <stop offset=".75" stop-color="#ff8a1f"/>
+      <stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="g" x="-20%" y="-50%" width="140%" height="200%">
+      <feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="globe" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#3aa0ff" stop-opacity=".10"/>
+      <stop offset="1" stop-color="#3aa0ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- soft rays of light behind the title -->
+  <radialGradient id="ray" cx="50%" cy="0%" r="100%"><stop offset="0" stop-color="#ffb35c" stop-opacity=".22"/><stop offset="1" stop-color="#ffb35c" stop-opacity="0"/></radialGradient>
+  <g fill="url(#ray)">
+    <polygon points="820,120 560,624 640,624"/><polygon points="820,120 760,624 880,624"/>
+    <polygon points="820,120 1000,624 1080,624"/><polygon points="820,120 300,560 360,624"/>
+    <polygon points="820,120 1280,624 1340,560"/>
+  </g>
+
+  <!-- a large faint globe grid rising from the bottom -->
+  <g stroke="#3aa0ff" stroke-opacity=".16" fill="none" stroke-width="1.5">
+    <ellipse cx="820" cy="980" rx="980" ry="700" fill="url(#globe)"/>
+    <ellipse cx="820" cy="980" rx="980" ry="600"/>
+    <ellipse cx="820" cy="980" rx="980" ry="480"/>
+    <ellipse cx="820" cy="980" rx="980" ry="360"/>
+    <ellipse cx="820" cy="980" rx="760" ry="700"/>
+    <ellipse cx="820" cy="980" rx="520" ry="700"/>
+    <ellipse cx="820" cy="980" rx="260" ry="700"/>
+    <line x1="820" y1="280" x2="820" y2="624"/>
+  </g>
+
+  <!-- glowing routes with nodes (history = connections) -->
+  <g fill="none" stroke="url(#route)" stroke-width="3" filter="url(#g)" stroke-linecap="round">
+    <path d="M 40 470 C 300 330, 520 420, 760 360 S 1200 300, 1600 420"/>
+    <path d="M 120 560 C 420 470, 700 540, 980 470 S 1380 420, 1620 520" stroke-opacity=".7"/>
+    <path d="M 0 360 C 260 300, 420 250, 640 300" stroke-opacity=".5"/>
+    <path d="M 1000 260 C 1200 230, 1400 300, 1640 260" stroke-opacity=".5"/>
+  </g>
+  <g filter="url(#g)">
+    <circle cx="300" cy="389" r="6" fill="#bfe1ff"/>
+    <circle cx="760" cy="360" r="6" fill="#ffffff"/>
+    <circle cx="1180" cy="318" r="6" fill="#ffd2a1"/>
+    <circle cx="980" cy="470" r="5" fill="#ffd2a1"/>
+    <circle cx="520" cy="505" r="5" fill="#bfe1ff"/>
+    <circle cx="1450" cy="370" r="5" fill="#ffd2a1"/>
+  </g>
+
+  <!-- years at the nodes: the page is about history -->
+  <g class="yr">
+    <text x="270" y="370">1453</text><text x="490" y="530">1857</text><text x="730" y="342">1947</text>
+    <text x="1150" y="300">1979</text><text x="1420" y="352">2026</text>
+  </g>
+
+  <!-- tiny stars / data points -->
+  <g fill="#ffffff" fill-opacity=".45">
+    <circle cx="90" cy="80" r="1.6"/><circle cx="210" cy="150" r="1.2"/><circle cx="350" cy="60" r="1.4"/>
+    <circle cx="1290" cy="90" r="1.5"/><circle cx="1420" cy="160" r="1.2"/><circle cx="1550" cy="70" r="1.6"/>
+    <circle cx="160" cy="240" r="1.1"/><circle cx="1500" cy="250" r="1.1"/><circle cx="420" cy="200" r="1"/>
+    <circle cx="1210" cy="190" r="1"/>
+  </g>
+</svg>
+
+<div class="title"><span class="t">THE TRUTH</span><span class="u">UNL<svg class="kh" viewBox="476 506 128 222" xmlns="http://www.w3.org/2000/svg" style="position:static">
+<circle cx="540" cy="575" r="64" fill="#ff8a1f"/><polygon points="503,600 577,600 600,724 480,724" fill="#ff8a1f"/>
+<path d="M 490 544 L 590 544 Q 595 544 593 550 L 581 576 L 499 576 L 487 550 Q 485 544 490 544 Z" fill="#ffe2bd"/>
+<path d="M 525 576 L 555 576 L 572 702 Q 573 708 567 708 L 513 708 Q 507 708 508 702 Z" fill="#ffe2bd"/></svg>CKED</span></div>
+<div class="tag">چھپی تاریخ، اَن کہا سچ</div>
+
+<div class="yt">
+  <div class="icon"></div>
+  <div class="txt"><small>FULL VIDEOS ON YOUTUBE</small>Aqib Ramzan Official</div>
+</div>
+</body></html>
