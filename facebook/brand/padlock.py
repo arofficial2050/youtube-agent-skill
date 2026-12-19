@@ -4,6 +4,7 @@
 Usage: python3 padlock.py OUT_DIR
   padlock_round_keyhole.html  - the original open padlock with a classic keyhole
   padlock_T_keyhole.html      - the same padlock with a "T"-shaped keyhole (T for Truth)
+  padlock_TA_hub / TB_flared / TC_light - keyholes that read as a keyhole first, then as a "T"
 Render with: node tools/render_html.js IN.html OUT.png 1080 1080
 """
 import os
@@ -73,7 +74,29 @@ T = """    <rect x="440" y="525" width="200" height="56" rx="12" fill="#ff8a1f"/
     <rect x="458" y="540" width="164" height="24" rx="8" fill="#ffd9a8"/>
     <rect x="528" y="560" width="24" height="132" rx="8" fill="#ffd9a8"/>"""
 
-for name, kh in (("padlock_round_keyhole", ROUND), ("padlock_T_keyhole", T)):
+def glowing(shape, cx=540, cy=620, s=0.55):
+    """Orange keyhole with a lighter core: the same shape scaled down around (cx, cy)."""
+    core = shape.replace('fill="#ff8a1f"', 'fill="#ffe2bd"')
+    return (f"    <g fill=\"#ff8a1f\">{shape}</g>\n"
+            f"    <g transform=\"translate({cx},{cy}) scale({s}) translate({-cx},{-cy})\">{core}</g>")
+
+# A: keyhole circle as the hub of the T crossbar, keyhole-flared stem
+A_SHAPE = ('<circle cx="540" cy="560" r="50" fill="#ff8a1f"/>'
+           '<rect x="420" y="540" width="240" height="40" rx="20" fill="#ff8a1f"/>'
+           '<polygon points="512,590 568,590 594,720 486,720" fill="#ff8a1f"/>')
+# B: crossbar with slanted ends, stem flaring like an antique keyhole
+B_SHAPE = ('<path d="M 418 528 L 662 528 Q 668 528 664 536 L 646 580 L 434 580 L 416 536 Q 412 528 418 528 Z" fill="#ff8a1f"/>'
+           '<path d="M 514 580 L 566 580 L 598 716 Q 600 724 592 724 L 488 724 Q 480 724 482 716 Z" fill="#ff8a1f"/>')
+# C: classic round keyhole; the light inside it forms a T
+C_RING = ('    <circle cx="540" cy="575" r="62" fill="#ff8a1f"/>\n'
+          '    <polygon points="505,600 575,600 598,722 482,722" fill="#ff8a1f"/>\n'
+          '    <rect x="492" y="548" width="96" height="26" rx="8" fill="#ffe2bd"/>\n'
+          '    <rect x="527" y="560" width="26" height="140" rx="8" fill="#ffe2bd"/>')
+
+VERSIONS = (("padlock_round_keyhole", ROUND), ("padlock_T_keyhole", T),
+            ("padlock_TA_hub", glowing(A_SHAPE)), ("padlock_TB_flared", glowing(B_SHAPE, cy=615)),
+            ("padlock_TC_light", C_RING))
+for name, kh in VERSIONS:
     with open(os.path.join(OUT, name + ".html"), "w") as f:
         f.write(PAGE.format(keyhole=kh))
     print(name)
