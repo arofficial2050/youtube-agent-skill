@@ -5,22 +5,25 @@
 @font-face { font-family: Naskh; src: url("file:///usr/share/fonts/truetype/noto/NotoNaskhArabic-Bold.ttf"); font-weight: 700; }
 @font-face { font-family: Brand; src: url("file:///usr/share/fonts/opentype/inter/Inter-Black.otf"); font-weight: 900; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
-html, body { width: 1080px; height: 1350px; background: #0c1c4a; }
-.photos { position: absolute; top: 0; left: 0; width: 1080px; height: 840px; display: flex; gap: 6px; background: #0c1c4a; }
+html, body { width: 1080px; height: 1350px; background: radial-gradient(120% 60% at 50% 100%, #10233f 0%, #080c18 60%, #05070d 100%); }
+.photos { position: absolute; top: 0; left: 0; width: 1080px; height: 840px; display: flex; gap: 6px; background: #05070d; }
 .photos div { flex: 1; overflow: hidden; position: relative; }
 .photos img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .p1 img { object-position: 50% 30%; }
 .p2 img { object-position: 47% 20%; }
 .photos::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 90px;
-  background: linear-gradient(to bottom, rgba(12,28,74,0), rgba(12,28,74,1)); }
+  background: linear-gradient(to bottom, rgba(8,12,24,0), rgba(8,12,24,1)); }
+.glow { position: absolute; top: 838px; left: 0; width: 1080px; height: 4px; background: linear-gradient(90deg, rgba(30,144,255,0), #3aa0ff 25%, #ff8a1f 75%, rgba(255,138,31,0)); box-shadow: 0 0 18px #3aa0ff; }
 .panel { position: absolute; top: 840px; left: 0; width: 1080px; height: 420px; padding: 24px 50px 0;
   direction: rtl; text-align: center; color: #fff; }
-.quote { font-family: Nastaliq; font-weight: 700; color: #f6d33c; font-size: 74px; line-height: 1.8; }
+.quote { font-family: Nastaliq; font-weight: 700; color: #ffa726; font-size: 74px; line-height: 1.8; }
 .head { font-family: Nastaliq; font-weight: 700; font-size: 54px; line-height: 1.85; margin-top: 6px; }
 .footer { position: absolute; left: 0; right: 0; bottom: 34px; display: flex; justify-content: center; align-items: center; gap: 18px; direction: ltr; }
-.brand { font-family: Brand; font-weight: 900; font-size: 30px; letter-spacing: 1px; display: flex; align-items: stretch; border: 3px solid #fff; }
-.brand .a { color: #fff; padding: 6px 12px; }
-.brand .b { color: #0c1c4a; background: #f6d33c; padding: 6px 12px; }
+.brand { display: flex; align-items: center; gap: 16px; }
+.brand img { width: 74px; height: 74px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 14px rgba(58,160,255,.8); }
+.brand .name { font-family: Brand; font-weight: 900; color: #fff; line-height: 1; text-align: left; }
+.brand .name .t { font-size: 19px; letter-spacing: 3px; display: block; }
+.brand .name .u { font-size: 34px; letter-spacing: 1px; display: inline-block; border: 3px solid #fff; padding: 4px 10px 3px; margin-top: 5px; }
 .src { position: absolute; right: 22px; top: 800px; font-family: Brand; font-size: 18px; color: rgba(255,255,255,.85); direction: ltr; }
 </style></head>
 <body>
@@ -28,10 +31,11 @@ html, body { width: 1080px; height: 1350px; background: #0c1c4a; }
     <div class="p1"><img src="p1.jpg"></div>
     <div class="p2"><img src="p2.jpg"></div>
   </div>
+  <div class="glow"></div>
   <div class="src">Source: The Intercept</div>
   <div class="panel">
     <div class="quote">«ہم بچوں کو مار رہے ہیں»</div>
     <div class="head">ایران جنگ سے واپسی کے بعد 24 سالہ امریکی ایئرمین نے خودکشی کر لی</div>
   </div>
-  <div class="footer"><div class="brand"><span class="a">AQIB RAMZAN</span><span class="b">OFFICIAL</span></div></div>
+  <div class="footer"><div class="brand"><img src="logo.png"><div class="name"><span class="t">THE TRUTH</span><span class="u">UNLOCKED</span></div></div></div>
 </body></html>

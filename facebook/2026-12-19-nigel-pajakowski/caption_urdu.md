@@ -1,6 +1,6 @@
 # Facebook post — Nigel Pajakowski (19 Dec 2026)
 
-Graphic: `post_template.html` (photos not stored in this repo). Caption below — copy everything between the lines.
+Graphic: `post_template.html` (photos and logo not stored in this repo; branding in `../BRANDING.md`). Caption below — copy everything between the lines.
 
 Verified before posting: The Intercept, "We Are Killing Kids: Air Force Member Died by Suicide After Coming Home From Iran War" (18 Dec 2026); Navy figures reported by Navy Times, The Washington Post, ABC News and The Hill (7–8 Dec 2026).
 
