@@ -67,7 +67,41 @@ ring = f"""
 <path d="M 540 120 A 420 420 0 0 1 540 960" fill="none" stroke="{AMBER}" stroke-width="14"/>
 """
 
-for name, art, rg in (("P1_negative_space", p1, ""), ("P2_two_tone", p2, ""), ("P3_badge_ring", p1, ring)):
+# Emboss / deboss of P3: soft bevel from a distant light, no gloss.
+# feDiffuseLighting on the blurred alpha gives edge shading; arithmetic k1=1.41 keeps flat areas at their
+# own colour (flat normal . light(45deg) = 0.707 -> x1.41 = 1.0).
+def bevel_filter(fid, azimuth, drop):
+    shadow = ('<feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#000" flood-opacity=".55"/>'
+              if drop else '')
+    return f"""<filter id="{fid}" x="-15%" y="-15%" width="130%" height="130%">
+  <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="b"/>
+  <feDiffuseLighting in="b" surfaceScale="5" diffuseConstant="1" lighting-color="#fff" result="d">
+    <feDistantLight azimuth="{azimuth}" elevation="45"/></feDiffuseLighting>
+  <feComposite in="d" in2="SourceAlpha" operator="in" result="di"/>
+  <feComposite in="SourceGraphic" in2="di" operator="arithmetic" k1="1.41" k2="0" k3="0" k4="0" result="lit"/>
+  {shadow}
+</filter>"""
+
+EMB = bevel_filter("emb", 225, True)      # light from top-left -> raised
+DEB = bevel_filter("deb", 45, False)      # light from bottom-right -> pressed in
+# inner shadow for the debossed version: a dark offset copy clipped to the shape
+INNER = """<filter id="inner" x="-10%" y="-10%" width="120%" height="120%">
+  <feOffset dx="4" dy="6"/><feGaussianBlur stdDeviation="4" result="o"/>
+  <feComposite in="SourceAlpha" in2="o" operator="out" result="edge"/>
+  <feFlood flood-color="#000" flood-opacity=".45"/><feComposite in2="edge" operator="in" result="sh"/>
+  <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="sh"/></feMerge>
+</filter>"""
+
+def p3_with(filt_id, extra_defs, inner=False):
+    lock = f'<g filter="url(#{filt_id})">' + (f'<g filter="url(#inner)">{p1}</g>' if inner else p1) + '</g>'
+    rg = f'<g filter="url(#{filt_id})">{ring}</g>'
+    return f"<defs>{extra_defs}</defs>" + lock, rg
+
+emb_art, emb_ring = p3_with("emb", EMB)
+deb_art, deb_ring = p3_with("deb", DEB + INNER, inner=True)
+
+for name, art, rg in (("P1_negative_space", p1, ""), ("P2_two_tone", p2, ""), ("P3_badge_ring", p1, ring),
+                      ("P3_emboss", emb_art, emb_ring), ("P3_deboss", deb_art, deb_ring)):
     with open(os.path.join(OUT, name + ".html"), "w") as f:
         f.write(PAGE.format(bg=NAVY, art=art, ring=rg))
     print(name)
