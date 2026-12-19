@@ -24,3 +24,8 @@ venv/
 .DS_Store
 Thumbs.db
 ~$*.docx
+
+# third-party photos used in social posts
+facebook/**/*.jpg
+facebook/**/*.png
+facebook/**/*.webp
