@@ -1,0 +1,26 @@
+# secrets
+.env
+.env.*
+*.key
+credentials*.json
+cookies*.txt
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# downloaded / generated media
+*.mp3
+*.mp4
+*.m4a
+*.webm
+*.wav
+*.srt
+*.vtt
+
+# OS / editor
+.DS_Store
+Thumbs.db
+~$*.docx
