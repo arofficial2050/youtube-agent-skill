@@ -1,57 +1,32 @@
-<!doctype html>
-<html><head><meta charset="utf-8">
-<style>
-* { margin: 0; padding: 0; }
-html, body { width: 1080px; height: 1080px; background: #05070d; overflow: hidden; }
-.bg { position: absolute; inset: 0;
-  background:
-    radial-gradient(circle at 50% 46%, rgba(58,160,255,.35) 0%, rgba(58,160,255,0) 38%),
-    radial-gradient(circle at 50% 62%, rgba(255,138,31,.22) 0%, rgba(255,138,31,0) 45%),
-    radial-gradient(circle at 50% 50%, #10233f 0%, #080c18 55%, #05070d 100%); }
-svg { position: absolute; inset: 0; }
-</style></head>
-<body>
-<div class="bg"></div>
-<svg viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#c9d3e3"/>
-    </linearGradient>
-    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#3aa0ff"/>
-      <stop offset="1" stop-color="#ff8a1f"/>
-    </linearGradient>
-    <radialGradient id="light" cx="50%" cy="0%" r="100%">
-      <stop offset="0" stop-color="#ffd08a"/>
-      <stop offset="0.45" stop-color="#ff8a1f"/>
-      <stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/>
-    </radialGradient>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="14" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-  </defs>
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0}html,body{width:1080px;height:1080px;overflow:hidden;background:#05070d}
+.bg{position:absolute;inset:0;background:radial-gradient(circle at 50% 46%,rgba(58,160,255,.32) 0%,rgba(0,0,0,0) 42%),
+radial-gradient(circle at 50% 50%,#10233f 0%,#080c18 60%,#05070d 100%)}svg{position:absolute;inset:0}
+</style></head><body><div class="bg"></div>
+<svg viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg"><defs>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#ffc46b"/><stop offset="1" stop-color="#ff8a1f"/></linearGradient>
+<linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3aa0ff"/><stop offset="1" stop-color="#ff8a1f"/></linearGradient>
+<radialGradient id="light" cx="50%" cy="50%" r="50%">
+<stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#ffd08a"/><stop offset="1" stop-color="#ff8a1f" stop-opacity="0"/></radialGradient>
+<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12" result="b"/>
+<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<clipPath id="kh"><circle cx="540" cy="470" r="150"/><polygon points="455,560 625,560 680,820 400,820"/></clipPath>
+</defs>
+<circle cx="540" cy="540" r="455" fill="none" stroke="url(#ring)" stroke-width="12" filter="url(#glow)"/>
 
-  <!-- outer ring, inside the circular crop -->
-  <circle cx="540" cy="540" r="455" fill="none" stroke="url(#ring)" stroke-width="10" opacity=".9" filter="url(#glow)"/>
+<g filter="url(#glow)" fill="url(#gold)">
+  <!-- T-shaped bow -->
+  <rect x="330" y="230" width="420" height="96" rx="20"/>
+  <rect x="492" y="300" width="96" height="140" rx="10"/>
+  <!-- ring under the T -->
+  <circle cx="540" cy="470" r="62" fill="none" stroke="url(#gold)" stroke-width="30"/>
+  <!-- shaft -->
+  <rect x="514" y="525" width="52" height="300" rx="12"/>
+  <!-- bit (teeth) -->
+  <rect x="566" y="700" width="90" height="34" rx="6"/>
+  <rect x="566" y="760" width="64" height="34" rx="6"/>
+</g>
+<circle cx="540" cy="470" r="32" fill="url(#light)"/>
 
-
-  <g transform="translate(0,55)">
-  <!-- open shackle: left leg in the body, right leg lifted out -->
-  <path d="M 420 480 L 420 300 A 120 120 0 0 1 660 300 L 660 355"
-        fill="none" stroke="url(#metal)" stroke-width="56" stroke-linecap="round" filter="url(#glow)"/>
-
-  <!-- lock body -->
-  <rect x="330" y="440" width="420" height="340" rx="56" fill="url(#metal)" filter="url(#glow)"/>
-  <rect x="330" y="440" width="420" height="340" rx="56" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="4"/>
-
-  <!-- keyhole, glowing -->
-  <g filter="url(#glow)">
-    <circle cx="540" cy="575" r="46" fill="#ff8a1f"/>
-    <polygon points="512,600 568,600 584,700 496,700" fill="#ff8a1f"/>
-    <circle cx="540" cy="575" r="24" fill="#ffd9a8"/>
-  </g>
-  </g>
-</svg>
-</body></html>
+</svg></body></html>
