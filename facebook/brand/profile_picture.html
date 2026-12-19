@@ -1,52 +1,14 @@
-<!doctype html>
-<html><head><meta charset="utf-8">
-<style>
-* { margin: 0; padding: 0; }
-html, body { width: 1080px; height: 1080px; background: #05070d; overflow: hidden; }
-.bg { position: absolute; inset: 0;
-  background:
-    radial-gradient(circle at 50% 46%, rgba(58,160,255,.35) 0%, rgba(58,160,255,0) 38%),
-    radial-gradient(circle at 50% 62%, rgba(255,138,31,.22) 0%, rgba(255,138,31,0) 45%),
-    radial-gradient(circle at 50% 50%, #10233f 0%, #080c18 55%, #05070d 100%); }
-svg { position: absolute; inset: 0; }
-</style></head>
-<body>
-<div class="bg"></div>
-<svg viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
-  <defs>
-    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#c9d3e3"/>
-    </linearGradient>
-    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#3aa0ff"/>
-      <stop offset="1" stop-color="#ff8a1f"/>
-    </linearGradient>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="14" result="b"/>
-      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-    </filter>
-  </defs>
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{margin:0;padding:0}html,body{width:1080px;height:1080px;overflow:hidden;background:#0b1426}svg{position:absolute;inset:0}
+</style></head><body><svg viewBox="0 0 1080 1080" xmlns="http://www.w3.org/2000/svg">
+<rect width="1080" height="1080" fill="#0b1426"/>
+<g transform="translate(540,540) scale(1.5) translate(-540,-540)">
+<mask id="m"><rect width="1080" height="1080" fill="#fff"/><path d="M 516.6 649.6 A 46 46 0 1 1 563.4 649.6 L 582 704 L 498 704 Z" fill="#000"/></mask>
+<g fill="#f5f7fa" stroke="#f5f7fa" mask="url(#m)"><path d="M 466 540 L 466 420 A 74 74 0 0 1 614 420 L 614 446" fill="none" stroke-width="52" stroke-linecap="round"/><rect x="390" y="512" width="300" height="248" rx="48"/></g>
+<path d="M 503 592 L 577 592 L 571 610 L 509 610 Z M 530 610 L 550 610 L 555 682 L 525 682 Z" fill="#ff8a1f"/>
+</g>
 
-  <!-- outer ring, inside the circular crop -->
-  <circle cx="540" cy="540" r="455" fill="none" stroke="url(#ring)" stroke-width="10" opacity=".9" filter="url(#glow)"/>
+<path d="M 540 120 A 420 420 0 0 0 540 960" fill="none" stroke="#3aa0ff" stroke-width="14"/>
+<path d="M 540 120 A 420 420 0 0 1 540 960" fill="none" stroke="#ff8a1f" stroke-width="14"/>
 
-  <g transform="translate(0,55)">
-  <!-- open shackle: left leg in the body, right leg lifted out -->
-  <path d="M 420 480 L 420 300 A 120 120 0 0 1 660 300 L 660 355"
-        fill="none" stroke="url(#metal)" stroke-width="56" stroke-linecap="round" filter="url(#glow)"/>
-
-  <!-- lock body -->
-  <rect x="330" y="440" width="420" height="340" rx="56" fill="url(#metal)" filter="url(#glow)"/>
-  <rect x="330" y="440" width="420" height="340" rx="56" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="4"/>
-
-  <!-- keyhole, glowing -->
-  <g filter="url(#glow)">
-    <circle cx="540" cy="575" r="64" fill="#ff8a1f"/>
-    <polygon points="503,600 577,600 600,724 480,724" fill="#ff8a1f"/>
-    <path d="M 490 544 L 590 544 Q 595 544 593 550 L 581 576 L 499 576 L 487 550 Q 485 544 490 544 Z" fill="#ffe2bd"/>
-    <path d="M 525 576 L 555 576 L 572 702 Q 573 708 567 708 L 513 708 Q 507 708 508 702 Z" fill="#ffe2bd"/>
-  </g>
-  </g>
-</svg>
-</body></html>
+</svg></body></html>

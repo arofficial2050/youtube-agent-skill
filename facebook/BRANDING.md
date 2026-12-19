@@ -6,16 +6,17 @@ gateway to hidden realities, untold histories, …"
 Taken from screenshots of the page (profile picture, cover photo), Dec 2026. Use this for every post
 graphic so posts read as one brand.
 
-## Logo (final, Dec 2026): open padlock with a "T" keyhole
+## Logo (final, Dec 2026): flat badge — open padlock, T keyhole, split ring
 
-- The **open padlock** (white/silver body, shackle open) whose keyhole is a classic round keyhole in
-  amber `#ff8a1f`, with the light inside it forming a **"T"** (Truth): slanted crossbar, stem flaring
-  downwards. First you see a keyhole, then the T.
-- Near-black navy disc, thin blue→orange ring.
-- Our own design: `brand/padlock.py` (version `padlock_TE_mix`) → `brand/profile_picture.html` →
-  `brand/exports/profile_picture_1080.png` (1080×1080, safe for the circle crop; checked at 120 and 48 px).
-- Chosen after comparing the T-key, globe, eye, book and five padlock keyholes. Use it as the logo on
-  every post graphic.
+- **Flat, designer-style** (no glows, blurs or soft gradients): white `#f5f7fa` open padlock on navy
+  `#0b1426`; the keyhole is cut out (shows the navy) with an **amber `#ff8a1f` T** inside; a thin
+  ring split **blue `#3aa0ff` (left) / amber (right)**, echoing the cover's blue→orange line.
+- Consistent geometry: shackle stroke ≈ body corner radius; the lock fills ~55–60% of the circle so it
+  reads at 48 px.
+- Source: `brand/logo_flat.py` (version `P3_badge_ring`) → `brand/profile_picture.html` →
+  `brand/exports/profile_picture_1080.png`.
+- Earlier glowing versions (`brand/padlock.py`) are kept for reference only. Post graphics and the
+  cover's "O" should move to this flat style.
 
 ## Cover photo
 
