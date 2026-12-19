@@ -15,8 +15,9 @@ graphic so posts read as one brand.
   reads at 48 px.
 - Source: `brand/logo_flat.py` (version `P3_badge_ring`) → `brand/profile_picture.html` →
   `brand/exports/profile_picture_1080.png`.
-- Earlier glowing versions (`brand/padlock.py`) are kept for reference only. Post graphics and the
-  cover's "O" should move to this flat style.
+- Earlier glowing versions (`brand/padlock.py`) are kept for reference only. Applied everywhere:
+  the cover's "O" is now a flat white keyhole with the amber T, and the post template's footer uses
+  this logo with no extra border or glow.
 
 ## Cover photo
 
@@ -59,7 +60,7 @@ graphic so posts read as one brand.
 4. "Source: <outlet>" small, bottom-right of the photo area.
 5. Logo + wordmark at the bottom.
 
-Template: `2026-12-19-nigel-pajakowski/post_template.html` (swap its `logo.png` for `brand/exports/profile_picture_1080.png`); render with `tools/render_post.js`
+Template: `2026-12-19-nigel-pajakowski/post_template.html` (put `brand/exports/profile_picture_1080.png` next to it as `logo.png`); render with `tools/render_post.js`
 (Playwright, 1080×1350, scale 1).
 
 ## Captions
