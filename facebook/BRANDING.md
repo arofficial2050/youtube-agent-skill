@@ -6,12 +6,23 @@ gateway to hidden realities, untold histories, …"
 Taken from screenshots of the page (profile picture, cover photo), Dec 2026. Use this for every post
 graphic so posts read as one brand.
 
-## Logo
+## Logo (new, Dec 2026)
 
-- The page's profile picture (masked figure in a hat pointing at the viewer, "YOU"), cropped to a
-  circle, white 3px ring, soft blue glow.
-- Not stored in this repository (third-party image). Keep `logo.png` next to the post template when
-  rendering.
+- An **open padlock**: white/silver lock body, open shackle (left leg in the body, right leg lifted),
+  glowing amber keyhole, on a near-black navy disc with a thin blue→orange ring.
+- Our own design, made in `brand/profile_picture.html`; export `brand/exports/profile_picture_1080.png`
+  (1080×1080, safe for Facebook's circle crop; tested at 176, 80 and 40 px).
+- Use this as the logo on post graphics too (replaces the old masked-figure picture, which was a
+  watermarked internet image).
+
+## Cover photo
+
+- `brand/cover_photo.html` → `brand/exports/cover_photo_1640x624.jpg` (Facebook's recommended size).
+- Title "THE TRUTH / UNLOCKED" and the Urdu tagline **چھپی تاریخ، اَن کہا سچ** sit in the top
+  centre, because on phones the sides are cut off and the profile picture covers the lower middle.
+- YouTube label bottom-right ("FULL VIDEOS ON YOUTUBE · Aqib Ramzan Official"), right of where the
+  profile picture sits on phones.
+- Render: `node tools/render_html.js facebook/brand/cover_photo.html out.jpg 1640 624`.
 
 ## Wordmark
 
@@ -39,7 +50,7 @@ graphic so posts read as one brand.
 4. "Source: <outlet>" small, bottom-right of the photo area.
 5. Logo + wordmark at the bottom.
 
-Template: `2026-12-19-nigel-pajakowski/post_template.html`; render with `tools/render_post.js`
+Template: `2026-12-19-nigel-pajakowski/post_template.html` (swap its `logo.png` for `brand/exports/profile_picture_1080.png`); render with `tools/render_post.js`
 (Playwright, 1080×1350, scale 1).
 
 ## Captions
