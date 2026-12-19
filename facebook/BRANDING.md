@@ -19,7 +19,10 @@ graphic so posts read as one brand.
 
 ## Cover photo
 
-- `brand/cover_photo.html` → `brand/exports/cover_photo_1640x624.jpg` (Facebook's recommended size).
+- **Final: v2** — `brand/cover_photo_v2.html` → `brand/exports/cover_photo_v2_1640x624.jpg`
+  (Facebook's recommended size). The "O" in UNLOCKED is the logo's T-keyhole; soft light rays fall
+  from the title; history years sit on the route nodes (years to be finalised). v1
+  (`brand/cover_photo.html`) is kept for reference.
 - Title "THE TRUTH / UNLOCKED" and the Urdu tagline **چھپی تاریخ، اَن کہا سچ** sit in the top
   centre, because on phones the sides are cut off and the profile picture covers the lower middle.
 - YouTube label bottom-right ("FULL VIDEOS ON YOUTUBE · Aqib Ramzan Official"), right of where the
