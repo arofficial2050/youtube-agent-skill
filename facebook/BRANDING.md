@@ -66,3 +66,15 @@ Template: `2026-12-19-nigel-pajakowski/post_template.html` (swap its `logo.png` 
 Urdu script. A faithful translation of the source post when one is used, ending with
 "ماخذ: <outlet>، <date>". Leave out another page's promotional links and party hashtags. Verify
 the story with at least one major outlet before posting.
+
+## Reception sign (office) — chosen: matte black with warm halo
+
+- Mockups: `brand/reception_mockups.py` (A steel on concrete, B brass on walnut, **C matte black on
+  plaster — chosen**).
+- Build: lock body, shackle and the letters in **matte black**, mounted **20–30 mm off the wall**;
+  warm white LED (~3000K) behind them for a halo on the wall; the keyhole in **amber acrylic** lit by
+  an orange LED, with the T as a brighter warm-white insert.
+- Fabrication file: `brand/fabrication_svg.py` → `reception_sign_matte_black.svg` (1 unit = 1 mm,
+  ~900 × 1000 mm, text converted to outlines, layers: lock_body, lock_shackle, keyhole_light,
+  keyhole_T, wordmark). Scale uniformly to the wall.
+
