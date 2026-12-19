@@ -93,9 +93,24 @@ C_RING = ('    <circle cx="540" cy="575" r="62" fill="#ff8a1f"/>\n'
           '    <rect x="492" y="548" width="96" height="26" rx="8" fill="#ffe2bd"/>\n'
           '    <rect x="527" y="560" width="26" height="140" rx="8" fill="#ffe2bd"/>')
 
+# D: the T-key itself, glowing on the lock body (the key that opened it)
+D_KEY = ('    <rect x="466" y="498" width="148" height="34" rx="9" fill="#ff8a1f"/>\n'
+         '    <rect x="524" y="520" width="32" height="30" fill="#ff8a1f"/>\n'
+         '    <circle cx="540" cy="572" r="28" fill="none" stroke="#ff8a1f" stroke-width="16"/>\n'
+         '    <rect x="529" y="598" width="22" height="134" rx="6" fill="#ff8a1f"/>\n'
+         '    <rect x="549" y="690" width="34" height="15" rx="4" fill="#ff8a1f"/>\n'
+         '    <rect x="549" y="714" width="25" height="15" rx="4" fill="#ff8a1f"/>\n'
+         '    <circle cx="540" cy="572" r="10" fill="#ffe2bd"/>\n'
+         '    <rect x="478" y="508" width="124" height="12" rx="6" fill="#ffe2bd"/>')
+# E: C's round keyhole with B's creative T (slanted crossbar, flaring stem) as the light inside
+E_MIX = ('    <circle cx="540" cy="575" r="64" fill="#ff8a1f"/>\n'
+         '    <polygon points="503,600 577,600 600,724 480,724" fill="#ff8a1f"/>\n'
+         '    <path d="M 490 544 L 590 544 Q 595 544 593 550 L 581 576 L 499 576 L 487 550 Q 485 544 490 544 Z" fill="#ffe2bd"/>\n'
+         '    <path d="M 525 576 L 555 576 L 572 702 Q 573 708 567 708 L 513 708 Q 507 708 508 702 Z" fill="#ffe2bd"/>')
+
 VERSIONS = (("padlock_round_keyhole", ROUND), ("padlock_T_keyhole", T),
             ("padlock_TA_hub", glowing(A_SHAPE)), ("padlock_TB_flared", glowing(B_SHAPE, cy=615)),
-            ("padlock_TC_light", C_RING))
+            ("padlock_TC_light", C_RING), ("padlock_TD_key", D_KEY), ("padlock_TE_mix", E_MIX))
 for name, kh in VERSIONS:
     with open(os.path.join(OUT, name + ".html"), "w") as f:
         f.write(PAGE.format(keyhole=kh))
